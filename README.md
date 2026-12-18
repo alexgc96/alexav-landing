@@ -10,6 +10,11 @@ stack is:
 Dither belongs to the artwork, not every UI surface. Keep the public copy clear and clinical.
 Alexa's approved portrait and biography are still TODO in both language pages.
 
+## Before launch
+- Both pages carry `noindex, nofollow` (draft): remove it once Alexa approves and the domain is live.
+- `og:image` points at the GitHub Pages host: swap it for the real domain, and add canonical + hreflang (see the TODO in the head).
+- Share previews are `assets/img/og-es.png` / `og-en.png`, built by the last step of `assets/originals/dither.sh`.
+
 ## Layout
 ```
 index.html            Spanish (canonical), served at /

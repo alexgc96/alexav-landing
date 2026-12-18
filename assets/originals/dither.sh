@@ -77,4 +77,19 @@ convert assets/originals/sea-sunset.jpg -resize '720x405!' -colorspace Gray -lev
   -dither FloydSteinberg -remap pattern:gray50 -colorspace sRGB \
   -transparent white -fill "$SOFT" -opaque black -sample 200% -strip -colors 2 PNG8:assets/img/bg-mar.png
 
+# 5. Share previews (og:image, 1200x630) for WhatsApp, iMessage, etc.: the dithered sea full bleed (native size, so
+#    the dots stay crisp) with the copy on a bordered paper card, like the service cards over the sea on the site.
+#    Name set in system fonts that sit close to the site's (Avenir Next Condensed for Barlow Condensed,
+#    Baskerville Italic for Cormorant). Optional; the PNGs are committed. macOS fonts.
+og() { # lang-suffix caption tagline
+  convert -size 1200x630 xc:"$PAPER" \( assets/img/bg-mar.png -crop 1200x630+120+120 +repage \) -compose over -composite \
+    -fill "$PAPER" -stroke "$INK" -strokewidth 2 -draw 'rectangle 214,64 986,566' -stroke none \
+    -gravity North -fill "$INK" -font Courier -pointsize 20 -kerning 3 -annotate +0+130 "$2" \
+    -font Avenir-Next-Condensed-Demi-Bold -pointsize 132 -kerning 0 -annotate +0+180 'DRA. ALEXA' -annotate +0+300 'VILLALOBOS' \
+    -fill '#674692' -font Baskerville-Italic -pointsize 54 -annotate +0+458 "$3" \
+    -colors 32 -strip "PNG8:assets/img/og-$1.png"
+}
+og es 'CIRUJANA DENTISTA / ENSENADA, B.C.' 'con precisión y calma.'
+og en 'DENTAL SURGEON / ENSENADA, B.C.' 'with precision and calm.'
+
 rm -r "$T"
