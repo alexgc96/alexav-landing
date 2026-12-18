@@ -1,0 +1,45 @@
+ █████╗ ███╗   ██╗ █████╗ ██╗      ██████╗  ██████╗████████╗██████╗ ███████╗██╗  ██╗
+██╔══██╗████╗  ██║██╔══██╗██║     ██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗██╔════╝██║  ██║
+███████║██╔██╗ ██║███████║██║     ██║   ██║██║  ███╗  ██║   ██████╔╝███████╗███████║
+██╔══██║██║╚██╗██║██╔══██║██║     ██║   ██║██║   ██║  ██║   ██╔══██╗╚════██║██╔══██║
+██║  ██║██║ ╚████║██║  ██║███████╗╚██████╔╝╚██████╔╝  ██║   ██║  ██║███████║██║  ██║
+╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝ ╚═════╝  ╚═════╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+
+ Studio:   AnalogTrsh Studio
+ Site:     https://analogtrsh.com
+ Contact:  info@analogtrsh.com
+
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣤⣀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⣿⣿⣷⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣠⠴⠒⠋⢉⡝⠲⢦⡀⠀⠀⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⠀⠀
+⠀⠀⠀⠀⢀⡴⠚⢡⣤⣤⣴⣾⣷⣷⣨⢷⣀⡀⠀⠀⠀⠀⠹⢿⣿⣿⡿⠋⠀⠀
+⠀⢀⣠⠴⠋⠀⠀⠘⣟⡛⡽⡹⣫⣿⣴⣤⠿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠈⠉⠁⢰⡦⡄⠀⣤⠌⣷⣷⣷⢣⠟⠛⠻⣼⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠
+⢰⣾⣶⣦⢿⣭⣆⡻⣿⣿⣿⣻⣸⡀⠀⠃⠿⠷⠂⠀⠀⠀⠀⠀⠀⠀⠀⢀⠔⠁
+⢸⣿⢿⣿⣎⢿⢿⣿⡿⠛⠛⠳⣿⣧⡀⠰⣿⠂⠀⠀⠀⠀⠀⠀⠀⣠⠖⠁⢀⠾
+⠀⠙⢿⣿⣿⣿⠟⠋⠀⠀⠀⠀⠀⠙⠿⣦⣄⣀⡀⠀⣀⣀⣠⠴⠚⣁⡠⣾⣯⢟
+⠀⠠⣄⣀⣀⡀⠲⡄⠰⠒⠃⡴⣶⣦⡐⢄⣯⣍⡛⠛⠉⢉⡀⢀⣩⠵⠶⠛⡵⢛
+⠀⣤⣾⠛⣟⣹⣦⣒⣢⢿⣾⣧⡸⢙⠿⣶⣷⣬⣊⣳⣿⣽⣟⡟⠛⣋⣒⣓⣒⣪
+⠀⠿⠃⠀⠹⠿⠿⠧⠴⠶⠾⡿⠇⠤⠕⠚⠿⠿⠟⠻⠛⠭⠥⠶⠭⠭⠤⠤⠤⠤
+
+
+  /** SITE **/
+
+  Site:       Dra. Alexa Villalobos — Cirujana Dentista
+  What:       Bilingual landing page for a dental surgeon in Ensenada, B.C.
+  Language:   Spanish/English
+  Standards:  HTML5, CSS3, vanilla JavaScript
+  Components: Responsive navigation, service dialogs, Google Maps, WhatsApp links, dithered artwork
+  Software:   hand-written, no build step (art is rebuilt with assets/originals/dither.sh, ImageMagick)
+
+  /** ART **/
+
+  Santa Apolonia — Francisco de Zurbarán, c. 1636 (public domain).
+  Molar — William Hunter, The Natural History of the Human Teeth, 1771 (public domain).
+  Sunset sea photograph — from Pexels (free to use under the Pexels License).
+  Everything is dithered to one bit and tinted to the site's purple.
+
+  /** THANKS **/
+
+  Dra. Alexa Villalobos - for the trust and collaboration.
+  Team and agents - for helping bring it to life.

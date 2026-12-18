@@ -1,0 +1,1406 @@
+/* Shared by index.html (ES) and en/index.html.
+   The Apollonia Archive: clinical structure, historical plates, restrained dither. */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  --dark: #2b1350;
+  --deep: #1b0b35;
+  --mid: #674692;
+  --soft: #b9a3dc;
+  --light: #efe9f8;
+  --ivory: #fbf8f4;
+  --ink: #241a2e;
+  --muted: #5d5267;
+  --white: #fff;
+  --line: rgba(43, 19, 80, 0.2);
+  --whatsapp: #25d366;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: Jost, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --wrap: 1240px;
+}
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  font: 400 16px/1.6 var(--sans);
+  color: var(--ink);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+img,
+svg {
+  display: block;
+}
+img {
+  max-width: 100%;
+}
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  width: min(100%, var(--wrap));
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+section {
+  padding: 6.5rem 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+h2 {
+  font-size: clamp(3.8rem, 6vw, 6rem);
+}
+.micro-label,
+.section-index {
+  font: 500 0.69rem/1.5 var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.section-index {
+  margin-bottom: 1rem;
+}
+.intro {
+  max-width: 29rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-200%);
+  padding: 0.65rem 1rem;
+  background: var(--dark);
+  color: var(--white);
+  font: 500 0.75rem var(--mono);
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--dark);
+}
+header .wrap {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: none;
+  min-height: 44px;
+  color: var(--dark);
+  text-decoration: none;
+}
+.brand .logo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.brand span {
+  font: 500 1.25rem/1 var(--serif);
+  font-style: italic;
+}
+.brand small {
+  display: block;
+  margin-top: 0.32rem;
+  font: 500 0.56rem/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.main-nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+.main-nav a {
+  position: relative;
+  padding: 0.75rem 0;
+  font: 500 0.65rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dark);
+}
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.45rem;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.2s;
+}
+.main-nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: none;
+}
+.lang,
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--dark);
+  font: 500 0.7rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.lang {
+  min-width: 44px;
+  padding-inline: 0.75rem;
+  color: var(--dark);
+}
+.lang:hover {
+  background: var(--light);
+}
+.header-cta {
+  gap: 0.8rem;
+  padding-inline: 1rem;
+  background: var(--dark);
+  color: var(--white);
+}
+.header-cta:hover {
+  background: var(--mid);
+}
+
+/* ---------- Buttons and links ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid var(--dark);
+  border-radius: 0;
+  background: var(--dark);
+  color: var(--white);
+  font: 500 0.98rem/1.25 var(--sans);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn:hover {
+  background: var(--mid);
+  border-color: var(--mid);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.btn.light {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--dark);
+}
+.btn.light:hover {
+  background: var(--white);
+  border-color: var(--white);
+}
+.btn.outline-light {
+  background: transparent;
+  border-color: var(--soft);
+  color: var(--white);
+}
+.btn.outline-light:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--dark);
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--dark);
+  color: var(--dark);
+  font: 500 0.7rem/1.3 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.text-link:hover {
+  color: var(--mid);
+  border-color: var(--mid);
+}
+
+/* ---------- Hero ---------- */
+
+.hero-register {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--dark);
+  font: 500 0.64rem/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+.hero h1 {
+  margin: 2.2rem 0 3.2rem;
+  line-height: 0.8;
+  text-transform: none;
+}
+.hero h1 > span {
+  display: block;
+  font: 500 clamp(4.4rem, 14.3vw, 12.8rem)/0.78 var(--display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.hero h1 em {
+  display: block;
+  margin-top: 1.4rem;
+  /* Starts where the hero copy starts (left edge of the 2nd grid column), clear of the saint */
+  margin-left: calc((100% - var(--hero-gap)) * 0.46 + var(--hero-gap));
+  /* Small enough to stay on one line in column 2. The cap matters past ~1300px, where the column stops growing:
+     at 5.2rem the English line ("with precision and calm.", ~7.8em wide) dropped "calm." to a second line. */
+  font: italic 500 clamp(2.2rem, 5.6vw, 4.6rem)/0.95 var(--serif);
+  letter-spacing: -0.035em;
+  text-transform: none;
+  color: var(--mid);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: var(--hero-gap);
+}
+.hero {
+  --hero-gap: clamp(3rem, 6vw, 6rem); /* shared by the grid and the tagline, which lines up with column 2 */
+  position: relative;
+  padding: 2rem 0 0;
+  overflow-x: clip;
+}
+.hero h1,
+.hero-copy,
+.trust-index {
+  position: relative;
+  z-index: 1;
+}
+/* The saint is background, not a picture: no frame, bleeds off the page edge and rises behind the tagline. */
+.hero-plate {
+  /* Bleed only as far as the page gutter, so the image (and her hand on the left) never leaves the viewport. */
+  --bleed: min(9rem, max(24px, (100vw - var(--wrap)) / 2 + 16px)); /* 16px, not 24: 100vw counts the scrollbar */
+  --halo: max(0px, calc(var(--bleed) - 1.5rem)); /* pulls the box in from the gutter so the halo on her left isn't cut by the viewport edge; none on narrow pages, where it just runs off the edge */
+  width: calc(100% + var(--bleed) - var(--halo));
+  margin: -7rem 0 -5rem calc(var(--halo) - var(--bleed));
+  pointer-events: none;
+  position: relative;
+  aspect-ratio: 4 / 5; /* the figure's box; the art is bigger, see below */
+}
+/* The art is the figure (420 wide) plus 80px of halo on the left, right and top and 60px below (580x665), so it
+   hangs out of the figure's box by 80/420 = 19.05% and is 138.10% as wide. Keep these in step with
+   PAD in assets/originals/dither.sh. The halo stays inside the column gap, clear of the copy. */
+.hero-plate img {
+  position: absolute;
+  left: -19.05%;
+  top: -19.05%;
+  width: 138.1%;
+  max-width: none; /* the global img rule would squash it back into the figure's box */
+  height: auto;
+  opacity: 0.72;
+  image-rendering: pixelated;
+}
+.hero-copy {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--dark);
+}
+.hero-copy .lead {
+  max-width: 32rem;
+  margin: 1.4rem 0 2rem;
+  color: var(--dark);
+  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  line-height: 1.27;
+  letter-spacing: -0.025em;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.4rem;
+}
+.place {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 2.1rem;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.place svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  flex: none;
+  color: var(--dark);
+}
+.hero-note {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 1.25rem;
+  max-width: 35rem;
+  margin-top: 2.2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.hero-note p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.trust-index {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 5rem;
+  padding: 0;
+  border-block: 1px solid var(--dark);
+  list-style: none;
+}
+.trust-index li {
+  padding: 1.1rem 1.25rem;
+  border-right: 1px solid var(--dark);
+}
+.trust-index li:first-child {
+  padding-left: 0;
+}
+.trust-index li:last-child {
+  border-right: 0;
+}
+.trust-index b {
+  display: block;
+  margin-bottom: 0.25rem;
+  font: 500 0.67rem var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--mid);
+}
+.trust-index span {
+  display: block;
+  font: 500 1.45rem/1 var(--display);
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+/* ---------- Section headings ---------- */
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: end;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+/* ---------- Background art ----------
+   Dithered plates sit behind content, bleeding off the edge. Sections that hold one get
+   .wrap lifted above it. */
+.visit,
+.contact {
+  position: relative;
+  overflow: clip;
+}
+.visit > .wrap,
+.contact > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.bg-art {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+/* Rises out of the bottom edge of "first visit", under the steps, roots cut off by the section. */
+.bg-art.molar {
+  bottom: calc(-0.5 * clamp(200px, 22vw, 320px) * 1.35);
+  right: 7vw;
+  width: clamp(200px, 22vw, 320px);
+  opacity: 0.45;
+  transform: rotate(-8deg);
+}
+.bg-art.luna {
+  top: -3rem;
+  right: -5vw;
+  width: clamp(300px, 46vw, 720px);
+  opacity: 0.45;
+}
+
+/* ---------- Treatment index ---------- */
+
+/* Calm dithered sea sits behind the card grid (and only bleeds a little past it, full viewport wide),
+   so the heading stays on clean paper. The cards are mostly opaque: the sea reads strongest in the
+   margins and only faintly through the cards. */
+.services {
+  position: relative;
+  overflow-x: clip;
+  background: var(--ivory); /* same as the hero: no seam where they meet */
+}
+.service-index {
+  position: relative;
+  isolation: isolate;
+}
+.service-index::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -3rem;
+  bottom: -6.5rem; /* meets the section edge (section padding-bottom) */
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: url("../img/bg-mar.png") center bottom / cover no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}
+.service-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  border-top: 1px solid var(--dark);
+  border-left: 1px solid var(--dark);
+  list-style: none;
+}
+.service-index li {
+  border-right: 1px solid var(--dark);
+  border-bottom: 1px solid var(--dark);
+  background: rgba(251, 248, 244, 0.88);
+}
+.service-index button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  padding: 1.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--dark);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.svc-category {
+  font: 500 0.68rem/1.4 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.svc-name {
+  margin-block: auto;
+  padding-block: 2rem;
+  font: 500 2.15rem/0.95 var(--display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.svc-open {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font: 500 0.68rem/1.4 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+@media (hover: hover) {
+  .service-index button:hover {
+    background: var(--dark);
+    color: var(--white);
+  }
+  .service-index button:hover .svc-category {
+    color: var(--soft);
+  }
+  .service-index button:hover .svc-open {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* ---------- First visit ---------- */
+
+.visit {
+  background: var(--light);
+  border-block: 1px solid var(--dark);
+}
+.visit-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  border-block: 1px solid var(--dark);
+  list-style: none;
+}
+.visit-steps li {
+  padding: 1.75rem;
+  border-right: 1px solid var(--dark);
+}
+.visit-steps li:first-child {
+  padding-left: 0;
+}
+.visit-steps li:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--mid);
+  font: 500 0.68rem var(--mono);
+  color: var(--dark);
+}
+.visit-steps h3 {
+  margin: 1.5rem 0 0.8rem;
+  font-size: 2rem;
+  line-height: 1;
+}
+.visit-steps p {
+  max-width: 20rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+.visit-link {
+  margin-top: 1.75rem;
+}
+
+/* ---------- Doctor record ---------- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+.credential {
+  max-width: 320px;
+  margin-top: 2rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--dark);
+  font: 500 0.66rem/1.4 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.doctor-record {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--dark);
+}
+.doctor-record .bio {
+  max-width: 39rem;
+  color: var(--dark);
+  font-size: 1.35rem;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.doctor-record dl {
+  margin-top: 2.5rem;
+}
+.doctor-record dl > div {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.doctor-record dl > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.doctor-record dt {
+  font: 500 0.68rem/1.6 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.doctor-record dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  background: var(--white);
+  border-top: 1px solid var(--dark);
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+}
+.faq .intro {
+  margin-top: 1.5rem;
+}
+.faq-list {
+  border-bottom: 1px solid var(--dark);
+}
+.faq-list details {
+  border-top: 1px solid var(--dark);
+}
+.faq-list summary {
+  position: relative;
+  padding: 1.35rem 3rem 1.35rem 0;
+  color: var(--dark);
+  font: 500 1.5rem/1.15 var(--display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary::after {
+  content: "+";
+  position: absolute;
+  top: 1.3rem;
+  right: 0.25rem;
+  font: 400 1.25rem var(--mono);
+}
+.faq-list details[open] summary::after {
+  content: "−";
+}
+.faq-list details p {
+  max-width: 43rem;
+  padding: 0 3rem 1.5rem 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.faq-list details a {
+  text-underline-offset: 3px;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  background: var(--dark);
+  color: var(--ivory);
+}
+.contact .section-index {
+  color: var(--soft);
+}
+.contact h2 {
+  max-width: 850px;
+  color: var(--ivory);
+}
+.contact-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3rem;
+}
+.contact-head > div > p:last-child {
+  margin-top: 1.5rem;
+  color: var(--soft);
+  font-size: 1.12rem;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 4rem;
+  align-items: stretch;
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.info {
+  display: grid;
+  gap: 1.4rem;
+  margin-bottom: 2rem;
+}
+.info dt {
+  margin-bottom: 0.3rem;
+  font: 500 0.62rem/1.5 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.info dd {
+  margin: 0;
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+}
+.info a:hover {
+  border-color: var(--white);
+}
+.contact address {
+  font-style: normal;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.map {
+  min-height: 360px;
+  border: 1px solid var(--soft);
+  background: var(--deep);
+}
+iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* ---------- Service dialog ---------- */
+
+dialog.svc {
+  width: min(580px, calc(100% - 32px));
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--dark);
+  border-radius: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+dialog.svc::backdrop {
+  background: rgba(27, 11, 53, 0.8);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.svc-top {
+  position: relative;
+  padding: 2rem 2.25rem 1.75rem;
+  background: var(--dark);
+  color: var(--white);
+}
+.svc-ico {
+  color: var(--soft);
+  font: 500 5rem/0.8 var(--display);
+  letter-spacing: -0.03em;
+}
+.svc-top .micro-label {
+  margin: 1.5rem 0 0.6rem;
+  color: var(--soft);
+}
+.svc-top h3 {
+  padding-right: 1.5rem;
+  color: var(--white);
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  line-height: 0.95;
+}
+.svc-x {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: var(--white);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.svc-x:hover {
+  background: var(--white);
+  color: var(--dark);
+}
+.svc-body {
+  padding: 2rem 2.25rem 1.75rem;
+}
+.svc-body > p {
+  color: var(--muted);
+  font-size: 1.04rem;
+}
+.svc-body h4 {
+  margin: 1.75rem 0 0.8rem;
+  font: 500 0.67rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.svc-steps {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+.svc-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  counter-increment: steps;
+}
+.svc-steps li::before {
+  content: counter(steps, decimal-leading-zero);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--light);
+  color: var(--dark);
+  font: 500 0.64rem/28px var(--mono);
+  text-align: center;
+}
+.svc-fit {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--dark);
+  background: var(--light);
+  color: var(--dark);
+  font-size: 0.95rem;
+}
+.svc-fit b {
+  font-weight: 500;
+}
+.svc-body .btn {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.svc-pn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.svc-pn button {
+  max-width: 48%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mid);
+  font: 500 0.88rem/1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.svc-pn button:last-child {
+  text-align: right;
+}
+.svc-pn button:hover {
+  color: var(--dark);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  background: var(--deep);
+  color: var(--soft);
+  font: 400 0.66rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+footer .wrap {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  /* Keep the last item clear of the floating WhatsApp button (20px + 54px + a gap) until the wrap's own
+     margin is wide enough to hold it. */
+  padding-right: max(24px, calc(98px - max(0px, (100vw - var(--wrap)) / 2)));
+}
+
+/* ---------- Floating WhatsApp ---------- */
+
+.wa {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-width: 54px;
+  height: 54px;
+  border: 1px solid var(--dark);
+  background: var(--dark);
+  color: var(--white);
+  box-shadow: 3px 3px 0 rgba(43, 19, 80, 0.2);
+  font-weight: 500;
+  text-decoration: none;
+}
+.wa .dot {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  background: var(--whatsapp);
+}
+.wa .dot svg {
+  width: 27px;
+  height: 27px;
+}
+.wa-label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  transition: max-width 0.25s, margin 0.25s, opacity 0.2s;
+}
+.wa:hover,
+.wa:focus-visible {
+  padding-right: 1.2rem;
+  background: var(--deep);
+}
+.wa:hover .wa-label,
+.wa:focus-visible .wa-label {
+  max-width: 6rem;
+  margin-left: 0.8rem;
+  opacity: 1;
+}
+
+/* ---------- Focus and motion ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--mid);
+  outline-offset: 3px;
+}
+.service-index button:focus-visible {
+  outline-offset: -4px;
+}
+.contact :focus-visible,
+.wa:focus-visible {
+  outline-color: var(--soft);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .hero h1.rise {
+    animation-delay: 0.06s;
+  }
+  .hero-plate.rise {
+    animation-delay: 0.12s;
+  }
+  .hero-copy.rise {
+    animation-delay: 0.18s;
+  }
+  dialog.svc[open] {
+    animation: sheet 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  dialog.svc[open]::backdrop {
+    animation: fade 0.25s ease-out;
+  }
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sheet {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 1100px) {
+  .main-nav {
+    display: flex;
+  }
+}
+
+/* Four narrow cards: "BLANQUEAMIENTO" outgrew its card just above the 1000px switch to two columns. */
+@media (min-width: 1001px) and (max-width: 1110px) {
+  .svc-name {
+    font-size: 3.1vw;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    --hero-gap: 2.5rem;
+  }
+  .section-head {
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 2rem;
+  }
+  .service-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service-index button {
+    min-height: 210px;
+  }
+  .about-grid,
+  .faq-grid {
+    gap: 3rem;
+  }
+  .contact-grid {
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .bg-art.luna {
+    top: -1rem;
+    right: -35%;
+    width: 300px;
+    opacity: 0.3;
+  }
+  .bg-art.molar {
+    right: -2.5rem;
+  }
+  html {
+    scroll-padding-top: 76px;
+  }
+  .wrap {
+    padding-inline: 16px;
+  }
+  section {
+    padding: 4.5rem 0;
+  }
+  h2 {
+    font-size: clamp(3.5rem, 15vw, 5rem);
+  }
+  header .wrap {
+    min-height: 68px;
+    gap: 0.75rem;
+  }
+  .brand {
+    gap: 0.55rem;
+  }
+  .brand .logo {
+    width: 34px;
+    height: 34px;
+  }
+  .brand span {
+    font-size: 1.05rem;
+  }
+  .brand small {
+    display: none;
+  }
+  .header-actions {
+    gap: 0.45rem;
+  }
+  .lang,
+  .header-cta {
+    min-height: 44px;
+    padding-inline: 0.65rem;
+    font-size: 0.64rem;
+  }
+  .header-cta {
+    gap: 0.45rem;
+  }
+  .hero {
+    padding-top: 1.25rem;
+  }
+  .hero-register {
+    font-size: 0.6rem;
+  }
+  .hero-register span:last-child {
+    text-align: right;
+  }
+  .hero h1 {
+    margin: 1.75rem 0 2.5rem;
+  }
+  .hero h1 em {
+    margin-left: 8%;
+  }
+  /* One column, in this order: copy, saint, cards, note. The grid and the copy box are dissolved
+     (display: contents) so the note, which lives inside the copy, can be ordered after the cards. */
+  .hero > .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-grid,
+  .hero-copy {
+    display: contents;
+  }
+  .hero-copy > .micro-label { /* the copy box's top rule, now that the box itself is gone */
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--dark);
+  }
+  .hero-plate {
+    order: 1;
+    width: min(92%, 520px); /* a little inset so the halo fits on both sides */
+    /* The top margin clears the halo, which rises ~7% of the box's width above it, off the address above.
+       The bottom margin lets the halo (which hangs ~14% of the art's width below it) end above the cards. */
+    margin: calc(1.25rem + min(6.5%, 36px)) auto calc(13.5% - 4.5rem);
+  }
+  .trust-index {
+    order: 2;
+  }
+  .hero-note {
+    order: 3;
+    margin-bottom: 1rem;
+  }
+  .hero-copy .lead {
+    font-size: 1.5rem;
+  }
+  .trust-index {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 3rem;
+  }
+  .trust-index li {
+    padding: 1rem;
+  }
+  .trust-index li:nth-child(odd) {
+    padding-left: 0;
+  }
+  .trust-index li:nth-child(even) {
+    border-right: 0;
+  }
+  .trust-index li:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--dark);
+  }
+  .section-head,
+  .section-head.simple {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    margin-bottom: 2rem;
+  }
+  /* Cards stack tall here, so `cover` would blow the dots up. Show the art at half size (fine dots)
+     and anchor it to the bottom of the grid, fading in from above. */
+  .service-index::before {
+    top: auto;
+    bottom: -4.5rem;
+    height: 405px; /* = the art at half size (720x405), so it fades in from the top edge, no hard line */
+    background-size: 720px auto;
+    background-position: 62% bottom;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
+  }
+  .service-index button {
+    min-height: 190px;
+    padding: 1rem;
+  }
+  .svc-name {
+    padding-block: 1.5rem;
+    font-size: 1.85rem;
+  }
+  .visit-steps {
+    grid-template-columns: 1fr;
+  }
+  .visit-steps li,
+  .visit-steps li:first-child,
+  .visit-steps li:last-child {
+    padding: 1.5rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--dark);
+  }
+  .visit-steps li:last-child {
+    border-bottom: 0;
+  }
+  .visit-steps h3 {
+    margin: 1rem 0 0.5rem;
+  }
+  .about-grid,
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .credential {
+    margin-top: 1.5rem;
+  }
+  .contact-head {
+    display: block;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+  .map,
+  iframe {
+    min-height: 340px;
+  }
+  dialog.svc {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+  }
+  .svc-top,
+  .svc-body {
+    padding-inline: 1.5rem;
+  }
+  footer .wrap {
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 1.5rem 6rem; /* stacked: the bottom padding keeps it clear of the WhatsApp button */
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    gap: 0.45rem;
+  }
+  .brand .logo {
+    width: 32px;
+    height: 32px;
+  }
+  .brand span {
+    max-width: 108px;
+    line-height: 1.05;
+  }
+  .header-cta {
+    gap: 0;
+  }
+  .header-cta span {
+    display: none;
+  }
+  .hero-register span:first-child {
+    max-width: 56%;
+  }
+  .hero-register span:last-child {
+    white-space: nowrap; /* the place line stays whole; the practice line on the left wraps instead */
+  }
+  .hero h1 > span {
+    font-size: 19vw;
+  }
+  .hero h1 em {
+    margin-top: 1rem;
+    margin-left: 0;
+    font-size: 10vw;
+    line-height: 1;
+  }
+  .hero-note {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .ctas {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .service-index button {
+    min-height: 180px;
+    padding: 0.85rem;
+  }
+  .svc-category,
+  .svc-open {
+    font-size: 0.62rem;
+  }
+  .svc-name {
+    font-size: 1.7rem;
+  }
+  .doctor-record dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .contact .links .btn {
+    width: 100%;
+  }
+  .wa {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  /* Smaller and further off the edge, so the molar (and its star) stays clear of the "start a conversation" link */
+  .bg-art.molar {
+    right: -4rem;
+    bottom: calc(-0.5 * 160px * 1.35);
+    width: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-index {
+    grid-template-columns: 1fr;
+  }
+  .service-index button {
+    min-height: 152px;
+  }
+  .svc-name {
+    padding-block: 1.25rem;
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+}
